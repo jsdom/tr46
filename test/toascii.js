@@ -33,7 +33,7 @@ describe("ToASCII", () => {
     }
 
     // The URL Standard bypasses IDNA processing for ASCII domains.
-    if (/^[\x00-\x7F]*$/u.test(testCase.input)) {
+    if (/^[\x00-\x7F]*$/v.test(testCase.input)) {
       continue;
     }
 
@@ -60,7 +60,7 @@ describe("ToASCII via IdnaTestV2.json in wpt", () => {
     }
 
     // The URL Standard bypasses IDNA processing for ASCII domains.
-    if (/^[\x00-\x7F]*$/u.test(testCase.input)) {
+    if (/^[\x00-\x7F]*$/v.test(testCase.input)) {
       continue;
     }
 
