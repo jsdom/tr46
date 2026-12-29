@@ -92,21 +92,18 @@ function validateLabel(
   // third and fourth positions."
   //
   // "3. If CheckHyphens, the label must neither begin nor end with a U+002D HYPHEN-MINUS character."
-  if (checkHyphens) {
-    if (
-      (codePoints[2] === "-" && codePoints[3] === "-") ||
+  if (
+    checkHyphens &&
+    ((codePoints[2] === "-" && codePoints[3] === "-") ||
       label.startsWith("-") ||
-      label.endsWith("-")
-    ) {
-      return false;
-    }
+      label.endsWith("-"))
+  ) {
+    return false;
   }
 
   // "4. If not CheckHyphens, the label must not begin with “xn--”."
-  if (!checkHyphens) {
-    if (label.startsWith("xn--")) {
-      return false;
-    }
+  if (!checkHyphens && label.startsWith("xn--")) {
+    return false;
   }
 
   // "5. The label must not contain a U+002E ( . ) FULL STOP."
@@ -135,10 +132,8 @@ function validateLabel(
     // "In addition, if UseSTD3ASCIIRules=true and the code point is an ASCII code point (U+0000..U+007F), then it must
     // be a lowercase letter (a-z), a digit (0-9), or a hyphen-minus (U+002D). (Note: This excludes uppercase ASCII
     // A-Z which are mapped in UTS #46 and disallowed in IDNA2008.)"
-    if (useSTD3ASCIIRules && codePoint <= 0x7f) {
-      if (!/^(?:[a-z]|[0-9]|-)$/v.test(ch)) {
-        return false;
-      }
+    if (useSTD3ASCIIRules && codePoint <= 0x7f && !/^(?:[a-z]|[0-9]|-)$/v.test(ch)) {
+      return false;
     }
   }
 
