@@ -199,7 +199,7 @@ function isBidiDomain(labels) {
     .map((label) => {
       if (label.startsWith("xn--")) {
         try {
-          return punycode.decode(label.substring(4));
+          return punycode.decode(label.slice(4));
         } catch {
           return "";
         }
@@ -233,7 +233,7 @@ function processing(domainName, options) {
       }
 
       try {
-        label = punycode.decode(label.substring(4));
+        label = punycode.decode(label.slice(4));
       } catch {
         if (!options.ignoreInvalidPunycode) {
           error = true;
