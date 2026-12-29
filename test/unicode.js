@@ -12,7 +12,7 @@ function normalize(inp) {
   for (let i = 0; i < inp.length; ++i) {
     if (inp[i] === "\\") {
       if (inp[++i] === "u") {
-        out += String.fromCharCode(parseInt(inp[++i] + inp[++i] + inp[++i] + inp[++i], 16));
+        out += String.fromCharCode(Number.parseInt(inp[++i] + inp[++i] + inp[++i] + inp[++i], 16));
       } else {
         throw new Error("Found \\ without it being the start of a unicode character sequence");
       }

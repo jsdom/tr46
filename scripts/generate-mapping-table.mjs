@@ -28,8 +28,8 @@ for (const line of body.split("\n")) {
 
   // Parse ranges to int[2] array
   const range = cells[0].split("..");
-  const start = parseInt(range[0], 16);
-  const end = parseInt(range[1] || range[0], 16);
+  const start = Number.parseInt(range[0], 16);
+  const end = Number.parseInt(range[1] || range[0], 16);
   cells[0] = end === start ? start : [start, end];
 
   cells[1] = STATUS_MAPPING[cells[1]];
@@ -48,7 +48,7 @@ for (const line of body.split("\n")) {
     }
 
     replacement = replacement.map((r) => {
-      return parseInt(r, 16);
+      return Number.parseInt(r, 16);
     });
 
     cells[2] = String.fromCodePoint(...replacement);

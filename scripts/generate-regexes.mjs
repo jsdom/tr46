@@ -161,7 +161,7 @@ async function generateUnicodeCodePoints(url, interestedValues) {
     const [begin, end = begin] = data[0]
       .trim()
       .split("..")
-      .map((str) => parseInt(str, 16));
+      .map((str) => Number.parseInt(str, 16));
 
     for (const i of range(begin, end)) {
       if (!map[category]) {
