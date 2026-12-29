@@ -39,28 +39,33 @@ function mapChars(domainName, { transitionalProcessing }) {
     const [status, mapping] = findStatus(ch.codePointAt(0));
 
     switch (status) {
-      case STATUS_MAPPING.disallowed:
+      case STATUS_MAPPING.disallowed: {
         processed += ch;
         break;
-      case STATUS_MAPPING.ignored:
+      }
+      case STATUS_MAPPING.ignored: {
         break;
-      case STATUS_MAPPING.mapped:
+      }
+      case STATUS_MAPPING.mapped: {
         if (transitionalProcessing && ch === "ẞ") {
           processed += "ss";
         } else {
           processed += mapping;
         }
         break;
-      case STATUS_MAPPING.deviation:
+      }
+      case STATUS_MAPPING.deviation: {
         if (transitionalProcessing) {
           processed += mapping;
         } else {
           processed += ch;
         }
         break;
-      case STATUS_MAPPING.valid:
+      }
+      case STATUS_MAPPING.valid: {
         processed += ch;
         break;
+      }
     }
   }
 
