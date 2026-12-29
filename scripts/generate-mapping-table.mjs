@@ -17,13 +17,13 @@ const body = await response.text();
 
 const lines = [];
 
-body.split("\n").forEach((l) => {
-  l = l.split("#")[0]; // Remove comments
-  const cells = l.split(";").map((c) => {
+for (const line of body.split("\n")) {
+  const data = line.split("#")[0]; // Remove comments
+  const cells = data.split(";").map((c) => {
     return c.trim();
   });
   if (cells.length === 1) {
-    return;
+    continue;
   }
 
   // Parse ranges to int[2] array
@@ -36,7 +36,7 @@ body.split("\n").forEach((l) => {
 
   if (cells[1] === STATUS_MAPPING.valid) {
     lines.push(cells.slice(0, 2));
-    return;
+    continue;
   }
 
   if (cells[2] !== undefined) {
@@ -55,7 +55,7 @@ body.split("\n").forEach((l) => {
   }
 
   lines.push(cells);
-});
+}
 
 // We could drop valid chars, but those are only ~1000 ranges and
 // binary search is way to quick to even notice that
