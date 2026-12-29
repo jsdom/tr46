@@ -150,7 +150,7 @@ function validateLabel(
           if (ch === "\u200C") {
             // TODO: make this more efficient
             const next = codePoints.indexOf("\u200C", i + 1);
-            const test = next < 0 ? codePoints.slice(last) : codePoints.slice(last, next);
+            const test = next === -1 ? codePoints.slice(last) : codePoints.slice(last, next);
             if (regexes.validZWNJ.test(test.join(""))) {
               last = i + 1;
               continue;
