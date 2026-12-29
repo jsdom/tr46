@@ -6,7 +6,7 @@ const mappingTable = require("./lib/mappingTable.json");
 const { STATUS_MAPPING } = require("./lib/statusMapping.js");
 
 function containsNonASCII(str) {
-  return /[^\x00-\x7F]/u.test(str);
+  return /[^\x00-\x7F]/v.test(str);
 }
 
 function findStatus(val) {
@@ -131,7 +131,7 @@ function validateLabel(
     // be a lowercase letter (a-z), a digit (0-9), or a hyphen-minus (U+002D). (Note: This excludes uppercase ASCII
     // A-Z which are mapped in UTS #46 and disallowed in IDNA2008.)"
     if (useSTD3ASCIIRules && codePoint <= 0x7f) {
-      if (!/^(?:[a-z]|[0-9]|-)$/u.test(ch)) {
+      if (!/^(?:[a-z]|[0-9]|-)$/v.test(ch)) {
         return false;
       }
     }

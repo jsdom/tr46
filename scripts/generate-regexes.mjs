@@ -133,7 +133,7 @@ const regexes = {
 let out = `"use strict";\n\n`;
 
 for (const name of Object.keys(regexes)) {
-  out += `const ${name} = /${regexes[name]}/u;\n`;
+  out += `const ${name} = /${regexes[name]}/v;\n`;
 }
 out += `\nmodule.exports = {
     ${Object.keys(regexes).join(",\n  ")}
@@ -153,7 +153,7 @@ async function generateUnicodeCodePoints(url, interestedValues) {
 
   const map = {};
   for (const line of lines) {
-    if (/^#/u.test(line) || !/;\x20/u.test(line)) {
+    if (/^#/v.test(line) || !/;\x20/v.test(line)) {
       continue;
     }
     const data = line.trim().split(";");
