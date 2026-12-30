@@ -33,7 +33,7 @@ describe("ToASCII with useSTD3ASCIIRules = true", () => {
 
   // Add not supported ascii characters
   for (let i = 0; i < 128; i++) {
-    const char = String.fromCharCode(i);
+    const char = String.fromCodePoint(i);
     if (allowedChars.includes(char)) {
       continue;
     }

@@ -8,7 +8,7 @@ const options = { useSTD3ASCIIRules: false };
 
 describe("WPT host parsing", () => {
   for (let i = 0; i < 0x7f; i++) {
-    const str = String.fromCharCode(i);
+    const str = String.fromCodePoint(i);
     test(`toASCII ${encodeURI(str)}`, () => {
       assert.equal(tr46.toASCII(str, options), str.toLowerCase());
     });
